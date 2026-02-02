@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel FF iOS</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  overflow: hidden;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+/* LOGIN */
+#login {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  z-index: 2;
+}
+
+#login h1 {
+  color: #ff2a2a;
+  letter-spacing: 2px;
+}
+
+#login input {
+  padding: 14px;
+  width: 220px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  text-align: center;
+}
+
+#login button {
+  padding: 14px 30px;
+  background: #ff2a2a;
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 16px;
+}
+
+/* PAINEL */
+#painel {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.card {
+  width: 90%;
+  max-width: 360px;
+  background: rgba(15,15,15,0.95);
+  border-radius: 18px;
+  border: 2px solid #ff2a2a;
+  box-shadow: 0 0 25px #ff2a255;
+  padding: 20px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 10px;
+  background: #111;
+  color: #fff;
+  border: none;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs button.active {
+  border-bottom: 2px solid #ff2a2a;
+  color: #ff2a2a;
+}
+
+/* FUNÇÕES */
+.funcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #1a1a1a;
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.funcao svg {
+  width: 40px;
+  height: 40px;
+}
+
+.funcao span {
+  font-size: 14px;
+}
+
+/* BOTÃO FF */
+.ff-btn {
+  display: block;
+  margin-top: 16px;
+  padding: 14px;
+  text-align: center;
+  background: #ff2a2a;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 12px;
+  box-shadow: 0 0 20px #ff2a2a88;
+}
+
+/* INFO */
+#info {
+  display: none;
+  font-size: 14px;
+  line-height: 1.5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- LOGIN -->
+<div id="login">
+  <h1>PAINEL FF</h1>
+  <input type="password" id="senha" placeholder="Digite a senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<!-- PAINEL -->
+<div id="painel">
+  <div class="card">
+    <div class="tabs">
+      <button id="tabFun" class="active" onclick="showTab('fun')">Funções</button>
+      <button id="tabInfo" onclick="showTab('info')">Informações</button>
+    </div>
+
+    <!-- FUNÇÕES -->
+    <div id="fun">
+      <div class="funcao">
+        <!-- SVG Reduzir Recuo -->
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="30" stroke="#ff2a2a" stroke-width="3"/>
+          <path d="M32 44V20" stroke="#ff2a2a" stroke-width="3"/>
+          <path d="M24 28L32 20L40 28" stroke="#ff2a2a" stroke-width="3"/>
+        </svg>
+        <span>Reduzir Recuo</span>
+      </div>
+
+      <div class="funcao">
+        <!-- SVG Input Lag -->
+        <svg viewBox="0 0 64 64" fill="none">
+          <rect x="6" y="6" width="52" height="52" rx="10" stroke="#ff2a2a" stroke-width="3"/>
+          <path d="M22 40L34 24H28L42 20L30 36H36L22 40Z" fill="#ff2a2a"/>
+        </svg>
+        <span>Retirar Input Lag</span>
+      </div>
+
+      <div class="funcao">
+        <!-- SVG Touch -->
+        <svg viewBox="0 0 64 64" fill="none">
+          <circle cx="32" cy="32" r="28" stroke="#ff2a2a" stroke-width="3"/>
+          <path d="M32 18V34" stroke="#ff2a2a" stroke-width="3"/>
+          <circle cx="32" cy="40" r="3" fill="#ff2a2a"/>
+        </svg>
+        <span>Otimizar Touch</span>
+      </div>
+
+      <a class="ff-btn" href="freefire://">Abrir Free Fire</a>
+    </div>
+
+    <!-- INFO -->
+    <div id="info">
+      <p>
+        Painel visual otimizado para iPhone 14.<br><br>
+        Funções apenas informativas e visuais.<br>
+        Não altera o jogo.<br>
+        Uso seguro e sem risco de ban.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* LOGIN */
+function login() {
+  const senha = document.getElementById("senha").value;
+  if (senha === "123") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("painel").style.display = "flex";
+  } else {
+    alert("Senha incorreta");
+  }
+}
+
+/* TABS */
+function showTab(tab) {
+  document.getElementById("fun").style.display = tab === "fun" ? "block" : "none";
+  document.getElementById("info").style.display = tab === "info" ? "block" : "none";
+  document.getElementById("tabFun").classList.toggle("active", tab === "fun");
+  document.getElementById("tabInfo").classList.toggle("active", tab === "info");
+}
+
+/* CANVAS GALÁXIA */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resize();
+addEventListener("resize", resize);
+
+let points = [];
+for (let i = 0; i < 80; i++) {
+  points.push({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: (Math.random() - 0.5) * 0.6
+  });
+}
+
+function animate() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  for (let i = 0; i < points.length; i++) {
+    let p = points[i];
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff2a2a";
+    ctx.fill();
+
+    for (let j = i + 1; j < points.length; j++) {
+      let q = points[j];
+      let dx = p.x - q.x;
+      let dy = p.y - q.y;
+      let dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120) {
+        ctx.strokeStyle = "rgba(255,42,42,0.2)";
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(q.x, q.y);
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
